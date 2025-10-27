@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MindMate | Mood Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="chat-page">
+    <div class="mood-container" style="max-width: 900px; margin: 50px auto; text-align: center;">
+
+        <h1 style="color: #004d40;">📆 Mood–Habit Correlation Dashboard</h1>
+        <p style="color: #555;">Track how your lifestyle habits affect your happiness 🌿</p>
+
+        <!-- 🌼 Affirmation Box -->
+        <div id="affirmation-box" class="affirmation-box" 
+             style="margin: 20px auto; padding: 15px; max-width: 500px; font-size: 1.1rem;">
+            🌞 Loading your positive message...
+        </div>
+
+        <!-- ✅ Habit Check Section -->
+        <div id="habit-section" 
+             style="background: #e0f2f1; padding: 15px; border-radius: 15px; margin: 25px auto; max-width: 600px;">
+            <h3>Log Your Daily Habits</h3>
+            <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+                <label><input type="checkbox" id="sleep" onchange="updateHabits()"> 😴 Slept well</label>
+                <label><input type="checkbox" id="food" onchange="updateHabits()"> 🍎 Ate healthy</label>
+                <label><input type="checkbox" id="social" onchange="updateHabits()"> 💬 Socialized</label>
+                <label><input type="checkbox" id="screen" onchange="updateHabits()"> 💻 Screen time high</label>
+            </div>
+        </div>
+
+        <!-- 🎨 Mood Chart -->
+        <canvas id="moodChart" width="400" height="200"></canvas>
+
+        <!-- 📈 Correlation Insights -->
+        <div id="insight-box" 
+             style="margin-top: 25px; font-size: 1.1rem; color: #333; background: #fafafa; border-radius: 15px; padding: 20px; box-shadow: 0 0 10px rgba(0,0,0,0.05);">
+            🔍 Your lifestyle insights will appear here...
+        </div>
+
+        <div class="back-link" style="margin-top: 30px;">
+            <a href="/home" class="enter-btn">⬅ Back to Chat</a>
+        </div>
+    </div>
+
+<script>
+const moodData = {{ mood_log | tojson }};
+const labels = moodData.map(entry => entry.time);
+const moods = moodData.map(entry => entry.mood);
+
+// 💬 Mood → Affirmation mapping
+const affirmations = {
+    "Very Sad": "It’s okay to not be okay. Remember, storms make trees take deeper roots 🌧️🌳",
+    "Sad": "You’re doing your best, and that’s enough. Take a deep breath 💛",
+    "Neutral": "Balance is beautiful. Stay steady and keep glowing 🌿",
+    "Happy": "Your smile is powerful — keep sharing it with the world ☀️",
+    "Very Happy": "You radiate positivity! Keep spreading that joy 🌈✨",
+};
+
+// 🪞 Set Affirmation
+function showAffirmation(mood = null) {
+    const box = document.getElementById("affirmation-box");
+    if (moodData.length === 0 && !mood) {
+        box.textContent = "No moods logged yet — start tracking today! 💫";
+        return;
+    }
+    const latestMood = mood || moodData[moodData.length - 1].mood;
+    box.textContent = affirmations[latestMood] || "Keep going — your journey matters 💖";
+
+    box.style.opacity = 0;
+    setTimeout(() => {
+        box.style.opacity = 1;
+        box.style.transition = "opacity 0.6s ease-in-out";
+    }, 100);
+}
+showAffirmation();
+
+// 📊 Mood Chart
+const ctx = document.getElementById('moodChart').getContext('2d');
+const moodChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: labels,
+        datasets: [{
+            label: 'Mood Level',
+            data: moods.map(m => {
+                const scale = {'Very Sad': 1,'Sad': 2,'Neutral': 3,'Happy': 4,'Very Happy': 5};
+                return scale[m] || 0;
+            }),
+            fill: true,
+            borderColor: '#00796b',
+            backgroundColor: 'rgba(0, 150, 136, 0.2)',
+            tension: 0.4,
+            borderWidth: 3,
+            pointRadius: 5,
+            pointBackgroundColor: '#004d40'
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                title: { display: true, text: 'Mood Level (1–5)' },
+                ticks: {
+                    stepSize: 1,
+                    callback: value => ['', 'Very Sad', 'Sad', 'Neutral', 'Happy', 'Very Happy'][value]
+                },
+                min: 0,
+                max: 5
+            },
+            x: { title: { display: true, text: 'Date & Time' } }
+        },
+        plugins: { legend: { display: false }, title: { display: true, text: 'Mood Progress Over Time' } }
+    }
+});
+
+// ✅ Habit tracking & correlation insight
+function updateHabits() {
+    const habits = {
+        sleep: document.getElementById('sleep').checked,
+        food: document.getElementById('food').checked,
+        social: document.getElementById('social').checked,
+        screen: document.getElementById('screen').checked,
+    };
+
+    const insightBox = document.getElementById("insight-box");
+
+    let happiness = 0;
+    if (habits.sleep) happiness += 25;
+    if (habits.food) happiness += 20;
+    if (habits.social) happiness += 30;
+    if (!habits.screen) happiness += 25;
+    else happiness -= 20;
+
+    let message = `💡 Days with good habits = estimated <b>${happiness}%</b> happier moods.`;
+    if (happiness < 50) message += " Try improving sleep and reducing screen time 🌙📵";
+    else if (happiness >= 80) message += " Excellent! Your habits are fueling happiness 🌟";
+
+    insightBox.innerHTML = message;
+}
+
+// 🌿 Auto-update affirmation every 5 seconds
+async function refreshMoodData() {
+    const response = await fetch("/mood-data");
+    const newData = await response.json();
+
+    moodChart.data.labels = newData.map(entry => entry.time);
+    moodChart.data.datasets[0].data = newData.map(entry => {
+        const scale = {'Very Sad': 1,'Sad': 2,'Neutral': 3,'Happy': 4,'Very Happy': 5};
+        return scale[entry.mood] || 0;
+    });
+    moodChart.update();
+
+    const latestMood = newData[newData.length - 1]?.mood;
+    showAffirmation(latestMood);
+}
+setInterval(refreshMoodData, 5000);
+</script>
+
+</body>
+</html>

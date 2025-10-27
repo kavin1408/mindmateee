@@ -1,0 +1,299 @@
+/* 🌸 Chat Page Styling */
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #e0f7fa, #b2dfdb);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.chat-container {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 600px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 20px;
+}
+
+.chat-container h2 {
+    text-align: center;
+    background-color: #00796b;
+    color: white;
+    margin: 0 0 15px 0;
+    padding: 15px;
+    font-size: 1.8em;
+    border-radius: 10px 10px 0 0;
+}
+
+.chat-box {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    background-color: #f0f0f0;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+/* Input */
+.input-container {
+    display: flex;
+    margin-bottom: 10px;
+}
+
+textarea {
+    flex: 1;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    resize: none;
+    font-size: 1em;
+}
+
+button {
+    padding: 12px 20px;
+    margin-left: 10px;
+    background-color: #00796b;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #004d40;
+}
+
+/* Mood Buttons */
+.mood-buttons {
+    display: flex;
+    justify-content: space-around;
+    margin: 10px 0;
+}
+
+.mood-buttons button {
+    flex: 1;
+    margin: 0 5px;
+    font-size: 1em;
+}
+
+/* Clear Chat Button */
+.clear-btn {
+    margin-top: 5px;
+    background-color: #b71c1c;
+}
+
+.clear-btn:hover {
+    background-color: #7f0000;
+}
+
+/* Chat bubbles */
+.message {
+    padding: 10px 15px;
+    margin: 5px 0;
+    border-radius: 20px;
+    max-width: 75%;
+    word-wrap: break-word;
+}
+
+.message.user {
+    background-color: #b2dfdb;
+    align-self: flex-end;
+    text-align: right;
+}
+
+.message.ai {
+    background-color: #00796b;
+    color: white;
+    align-self: flex-start;
+    text-align: left;
+}
+/* 🌱 Splash Page */
+.splash-body {
+    display: flex;
+    justify-content: center;  /* centers horizontally */
+    align-items: center;      /* centers vertically */
+    height: 100vh;            /* full viewport height */
+    background: linear-gradient(135deg, #9be7ff, #baffc9);
+    text-align: center;
+    overflow: hidden;
+}
+
+.splash-container {
+    text-align: center;
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+.splash-title {
+    font-size: 3em;
+    font-weight: 700;
+    color: #003366;
+    margin-bottom: 10px;
+}
+
+.splash-title span {
+    color: #0077b6;
+}
+
+.splash-subtitle {
+    font-size: 1.2em;
+    margin: 10px 0 30px;
+    color: #004d40;
+}
+
+.enter-btn {
+    background-color: #0077b6;
+    color: white;
+    padding: 12px 30px;
+    text-decoration: none;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    font-size: 1.1em;
+    cursor: pointer;
+}
+
+.enter-btn:hover {
+    background-color: #023e8a;
+    transform: scale(1.05);
+}
+
+/* ✨ Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(-30px); }
+}
+/* Navbar styles */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #00796b;
+    padding: 12px 20px;
+    color: white;
+}
+
+.nav-links a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #b2dfdb;
+}
+
+.content {
+    padding: 20px;
+}
+/* Center the chat container */
+.chat-page {
+    display: flex;
+    justify-content: center;  /* horizontal centering */
+    align-items: center;      /* vertical centering */
+    height: 100vh;
+    background: linear-gradient(135deg, #e0f7fa, #b2dfdb);
+}
+
+/* Chat container styling */
+.chat-container {
+    width: 100%;
+    max-width: 600px;
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 20px;
+}
+
+/* Chat box */
+.chat-box {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    background-color: #f0f0f0;
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+/* 🌈 Mood Tracker Page Styling */
+.mood-container {
+    background-color: #ffffff;
+    width: 90%;
+    max-width: 700px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    text-align: center;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.mood-container h2 {
+    color: #00796b;
+    margin-bottom: 20px;
+}
+
+canvas {
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 20px;
+}
+
+.back-link {
+    margin-top: 10px;
+}
+
+.back-link .enter-btn {
+    background-color: #00796b;
+    color: white;
+    padding: 10px 25px;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.back-link .enter-btn:hover {
+    background-color: #004d40;
+}
+/* 🌞 Affirmation Box */
+.affirmation-box {
+    background-color: #e0f7fa;
+    color: #004d40;
+    font-size: 1.1em;
+    font-weight: 500;
+    padding: 15px 20px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    animation: fadeIn 1.5s ease-in-out;
+}
+.daily-challenge-card {
+    background-color: #ffeb3b;
+    color: #333;
+    padding: 15px 20px;
+    border-radius: 15px;
+    font-size: 1.1em;
+    text-align: center;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+

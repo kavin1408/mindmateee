@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindMate | Welcome</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="splash-body">
+    <div class="splash-container">
+        <h1 class="splash-title">Mind<span>Mate</span></h1>
+        <p class="splash-subtitle">Your friendly mental health companion</p>
+        <button class="enter-btn" onclick="goToChat()">Enter</button>
+    </div>
+
+    <script>
+        function goToChat() {
+            // Add fade out animation
+            const container = document.querySelector('.splash-container');
+            container.style.animation = 'fadeOut 1s forwards';
+            setTimeout(() => {
+                window.location.href = "/home";
+            }, 1000); // Wait for animation to finish
+        }
+    </script>
+</body>
+</html>

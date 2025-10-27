@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MindMate | Chat</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        /* Extra quick fixes */
+        .habit-buttons button {
+            flex: 1;
+            margin: 0 5px;
+            font-size: 1em;
+        }
+        .habit-buttons {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        .habit-section {
+            background: #f7f7f7;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+            text-align: center;
+        }
+        .habit-section h3 {
+            margin-bottom: 10px;
+            color: #00796b;
+        }
+    </style>
+</head>
+<body class="chat-page">
+
+    <div class="chat-container">
+        <h2 class="chat-title">MindMate</h2>
+
+        <!-- Chat box -->
+        <div id="chat-box" class="chat-box">
+            <p class="bot-message">👋 Hi! I’m MindMate. How are you feeling today?</p>
+        </div>
+
+        <!-- Typing indicator -->
+        <div id="typing" class="typing-indicator" style="display:none;">MindMate is typing...</div>
+
+        <!-- Input area -->
+        <div class="input-container">
+            <textarea id="user-input" placeholder="Type your message..."></textarea>
+            <button id="send-btn" onclick="sendMessage()">Send</button>
+        </div>
+
+        <!-- Mood tracker shortcut -->
+        <div class="mood-buttons">
+            <p><strong>Quick Mood Log:</strong></p>
+            <button onclick="sendMood('Very Sad')">😢</button>
+            <button onclick="sendMood('Sad')">😔</button>
+            <button onclick="sendMood('Neutral')">😐</button>
+            <button onclick="sendMood('Happy')">😊</button>
+            <button onclick="sendMood('Very Happy')">😄</button>
+        </div>
+
+        <!-- 🌿 Habit tracking section -->
+        <div class="habit-section">
+            <h3>Track Today’s Habits</h3>
+            <div class="habit-buttons">
+                <button onclick="logHabit('Sleep Well')">🛏 Slept Well</button>
+                <button onclick="logHabit('Ate Healthy')">🍎 Ate Healthy</button>
+                <button onclick="logHabit('Social Interaction')">💬 Socialized</button>
+                <button onclick="logHabit('High Screen Time')">💻 High Screen Time</button>
+            </div>
+        </div>
+
+        <!-- Back button -->
+        <div class="back-link" style="text-align:center; margin-top:15px;">
+            <a href="/mood" class="enter-btn">📊 View Mood Dashboard</a>
+        </div>
+    </div>
+    <!-- 🌟 Daily Challenge Card -->
+<div id="daily-challenge" class="daily-challenge-card">
+    Loading today’s focus...
+</div>
+
+
+    <script>
+    async function sendMessage() {
+        const userInput = document.getElementById("user-input");
+        const chatBox = document.getElementById("chat-box");
+        const typing = document.getElementById("typing");
+
+        const message = userInput.value.trim();
+        if (!message) return;
+
+        chatBox.innerHTML += `<p class="user-message">${message}</p>`;
+        userInput.value = "";
+        typing.style.display = "block";
+
+        const response = await fetch("/get", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({ message })
+        });
+        const data = await response.json();
+        typing.style.display = "none";
+        chatBox.innerHTML += `<p class="bot-message">${data.response}</p>`;
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    async function sendMood(mood) {
+        const chatBox = document.getElementById("chat-box");
+        chatBox.innerHTML += `<p class="user-message">My mood: ${mood}</p>`;
+
+        await fetch("/log_mood", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({ mood })
+        });
+
+        chatBox.innerHTML += `<p class="bot-message">Mood logged successfully ✅</p>`;
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    async function logHabit(habit) {
+        const chatBox = document.getElementById("chat-box");
+        chatBox.innerHTML += `<p class="user-message">Logged habit: ${habit}</p>`;
+
+        await fetch("/log_habit", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({ habit })
+        });
+
+        chatBox.innerHTML += `<p class="bot-message">Habit recorded 🌿</p>`;
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+    </script>
+
+</body>
+</html>

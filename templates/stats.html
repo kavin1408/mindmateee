@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="stats-container">
+    <h1>Your Mental Health Statistics</h1>
+    <p>Track your mood patterns and journal activity over time.</p>
+    
+    <div class="chart-container">
+        <h2>Mood Distribution</h2>
+        <div id="mood-chart">
+            <p>Your mood data will appear here once you've tracked some moods.</p>
+        </div>
+    </div>
+    
+    <div class="chart-container">
+        <h2>Journal Activity</h2>
+        <div id="journal-chart">
+            <p>Your journal activity data will appear here once you've made some entries.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Load mood data
+    fetch('/get_moods')
+        .then(response => response.json())
+        .then(moods => {
+            if (moods.length === 0) {
+                return;
+            }
+            
+            // Simple mood distribution display
+            const moodCounts = {
+                happy: 0,
+                neutral: 0,
+                sad: 0,
+                anxious: 0,
+                angry: 0
+            };
+            
+            moods.forEach(mood => {
+                if (moodCounts.hasOwnProperty(mood.mood)) {
+                    moodCounts[mood.mood]++;
+                }
+            });
+            
+            const moodChart = document.getElementById('mood-chart');
+            moodChart.innerHTML = '';
+            
+            const moodDistribution = document.createElement('div');
+            moodDistribution.className = 'mood-distribution';
+            
+            for (const [mood, count] of Object.entries(moodCounts)) {
+                if (count > 0) {
+                    const moodBar = document.createElement('div');
+                    moodBar.className = 'mood-bar';
+                    
+                    let emoji = '😐';
+                    switch(mood) {
+                        case 'happy': emoji = '😊'; break;
+                        case 'sad': emoji = '😢'; break;
+                        case 'anxious': emoji = '😰'; break;
+                        case 'angry': emoji = '😠'; break;
+                    }
+                    
+                    const percentage = Math.round((count / moods.length) * 100);
+                    
+                    moodBar.innerHTML = `
+                        <div class="mood-bar-label">
+                            <span class="mood-emoji">${emoji}</span>
+                            <span>${mood}</span>
+                        </div>
+                        <div class="mood-bar-container">
+                            <div class="mood-bar-fill" style="width: ${percentage}%"></div>
+                        </div>
+                        <div class="mood-bar-count">${count} (${percentage}%)</div>
+                    `;
+                    
+                    moodDistribution.appendChild(moodBar);
+                }
+            }
+            
+            moodChart.appendChild(moodDistribution);
+        });
+    
+    // Load journal data
+    fetch('/get_journal_entries')
+        .then(response => response.json())
+        .then(entries => {
+            if (entries.length === 0) {
+                return;
+            }
+            
+            const journalChart = document.getElementById('journal-chart');
+            journalChart.innerHTML = '';
+            
+            const journalStats = document.createElement('div');
+            journalStats.className = 'journal-stats';
+            
+            // Count entries by mood
+            const journalMoods = {
+                happy: 0,
+                neutral: 0,
+                sad: 0,
+                anxious: 0,
+                angry: 0
+            };
+            
+            entries.forEach(entry => {
+                if (journalMoods.hasOwnProperty(entry.mood)) {
+                    journalMoods[entry.mood]++;
+                }
+            });
+            
+            // Display total entries
+            const totalEntries = document.createElement('div');
+            totalEntries.className = 'stat-card';
+            totalEntries.innerHTML = `
+                <h3>Total Journal Entries</h3>
+                <div class="stat-value">${entries.length}</div>
+            `;
+            journalStats.appendChild(totalEntries);
+            
+            // Display mood distribution in journal
+            const journalMoodDistribution = document.createElement('div');
+            journalMoodDistribution.className = 'stat-card';
+            journalMoodDistribution.innerHTML = `
+                <h3>Journal Entries by Mood</h3>
+                <ul class="mood-list">
+                    ${Object.entries(journalMoods)
+                        .filter(([_, count]) => count > 0)
+                        .map(([mood, count]) => `<li>${mood}: ${count}</li>`)
+                        .join('')}
+                </ul>
+            `;
+            journalStats.appendChild(journalMoodDistribution);
+            
+            journalChart.appendChild(journalStats);
+        });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="home-container">
+    <h1>MindMate Dashboard</h1>
+    <div class="dashboard-cards">
+        <div class="card">
+            <h2>Journal</h2>
+            <p>Record your thoughts and feelings</p>
+            <a href="/journal" class="btn">Open Journal</a>
+        </div>
+        <div class="card">
+            <h2>Mood Tracker</h2>
+            <p>Track your daily mood</p>
+            <a href="/mood" class="btn">Track Mood</a>
+        </div>
+        <div class="card">
+            <h2>Statistics</h2>
+            <p>View your mental health trends</p>
+            <a href="/stats" class="btn">View Stats</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
